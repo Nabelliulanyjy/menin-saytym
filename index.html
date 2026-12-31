@@ -1,0 +1,745 @@
+```html
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Täze ýylyňyz gutly bolsun ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Georgia, "Times New Roman", serif;
+            color: white;
+            overflow-x: hidden;
+
+            background:
+                radial-gradient(circle at top, #263b73 0%, #101936 38%, #03050d 100%);
+
+            position: relative;
+        }
+
+        /* =========================
+           SALYUT CANVAS
+        ========================== */
+
+        #fireworks {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Ýyldyzlar */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+
+            background-image:
+                radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255,215,120,.7) 1px, transparent 1px);
+
+            background-size: 90px 90px, 140px 140px;
+            background-position: 0 0, 40px 60px;
+
+            opacity: .35;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Gar */
+        .snow {
+            position: fixed;
+            top: -20px;
+            color: white;
+            font-size: 18px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 3;
+
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Baş sahypa */
+        .container {
+            width: min(900px, 92%);
+            margin: 70px auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Gutlag kartasy */
+        .card {
+            padding: 55px 65px;
+
+            background: rgba(5, 9, 25, 0.70);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255, 215, 120, .38);
+            border-radius: 28px;
+
+            box-shadow:
+                0 0 40px rgba(255, 190, 80, .12),
+                0 25px 80px rgba(0, 0, 0, .55);
+
+            animation: appear 1.8s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Başlyk */
+        .title {
+            text-align: center;
+
+            font-size: clamp(32px, 6vw, 58px);
+
+            margin-bottom: 12px;
+
+            color: #ffe6a3;
+
+            text-shadow:
+                0 0 10px rgba(255, 210, 100, .7),
+                0 0 30px rgba(255, 180, 60, .4);
+
+            animation: glow 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow:
+                    0 0 8px rgba(255, 210, 100, .5);
+            }
+
+            to {
+                text-shadow:
+                    0 0 15px rgba(255, 220, 130, .9),
+                    0 0 35px rgba(255, 180, 60, .5);
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #e8d9b4;
+            font-size: 18px;
+            margin-bottom: 45px;
+            letter-spacing: 2px;
+        }
+
+        .decoration {
+            text-align: center;
+            color: #ffd778;
+            font-size: 25px;
+            margin: 25px 0 35px;
+            letter-spacing: 12px;
+        }
+
+        /* Tekst */
+        .message {
+            font-size: 19px;
+            line-height: 1.9;
+            color: #f7f4ec;
+            text-align: justify;
+        }
+
+        .message p {
+            margin-bottom: 28px;
+            opacity: 0;
+
+            animation:
+                textAppear 1s ease forwards;
+        }
+
+        .message p:nth-child(1) {
+            animation-delay: .5s;
+        }
+
+        .message p:nth-child(2) {
+            animation-delay: .9s;
+        }
+
+        .message p:nth-child(3) {
+            animation-delay: 1.3s;
+        }
+
+        .message p:nth-child(4) {
+            animation-delay: 1.7s;
+        }
+
+        .message p:nth-child(5) {
+            animation-delay: 2.1s;
+        }
+
+        @keyframes textAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .highlight {
+            color: #ffd978;
+            font-weight: bold;
+        }
+
+        /* Soňky gutlag */
+        .ending {
+            text-align: center;
+            margin-top: 45px;
+
+            font-size: 25px;
+            line-height: 1.6;
+
+            color: #ffe5a0;
+
+            text-shadow:
+                0 0 15px rgba(255, 205, 100, .5);
+        }
+
+        .heart {
+            display: block;
+            font-size: 38px;
+            margin-top: 18px;
+
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Telefon üçin */
+        @media (max-width: 600px) {
+
+            .container {
+                width: 94%;
+                margin: 30px auto;
+            }
+
+            .card {
+                padding: 30px 22px;
+                border-radius: 20px;
+            }
+
+            .message {
+                font-size: 17px;
+                line-height: 1.75;
+                text-align: left;
+            }
+
+            .subtitle {
+                font-size: 14px;
+                margin-bottom: 30px;
+            }
+
+            .ending {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         SALYUTLAR
+    ========================== -->
+
+    <canvas id="fireworks"></canvas>
+
+
+    <!-- Gar bölejikleri -->
+
+    <div class="snow" style="left:5%; animation-duration:9s; animation-delay:0s;">❄</div>
+    <div class="snow" style="left:15%; animation-duration:12s; animation-delay:2s;">✦</div>
+    <div class="snow" style="left:25%; animation-duration:10s; animation-delay:4s;">❄</div>
+    <div class="snow" style="left:37%; animation-duration:14s; animation-delay:1s;">✧</div>
+    <div class="snow" style="left:48%; animation-duration:11s; animation-delay:3s;">❄</div>
+    <div class="snow" style="left:60%; animation-duration:13s; animation-delay:5s;">✦</div>
+    <div class="snow" style="left:72%; animation-duration:10s; animation-delay:1s;">❄</div>
+    <div class="snow" style="left:84%; animation-duration:15s; animation-delay:3s;">✧</div>
+    <div class="snow" style="left:94%; animation-duration:11s; animation-delay:6s;">❄</div>
+
+
+    <!-- =========================
+         GUTLAG
+    ========================== -->
+
+    <main class="container">
+
+        <section class="card">
+
+            <h1 class="title">
+                Täze ýylyňyz gutly bolsun ❤️
+            </h1>
+
+            <div class="subtitle">
+                2027-nji ýyl — täze arzuwlaryň we täze başlangyçlaryň ýyly
+            </div>
+
+            <div class="decoration">
+                ✦ ❄ ✦ ❄ ✦
+            </div>
+
+
+            <div class="message">
+
+                <p>
+                    Täze ýylyňyz gutly bolsun,
+                    <span class="highlight">
+                        meniň ýeke-täk söýgülüm, ömrümiň manysy we kalbymyň rahatlygy!
+                    </span>
+                    Şu pursatda sagadyň diliniň täze sahypany açyşy ýaly,
+                    biziň durmuşymyzda-da iň mukaddes, iň ajaýyp we hiç haçan
+                    unudylmajak bap başlaýar.
+                </p>
+
+                <p>
+                    Köne ýylyň geçen günlerine ser salanymda, seniň sabyryň,
+                    mähriň we goldawyň maňa nähili uly güýç berendigini has-da
+                    aýdyň duýýaryn. Sen diňe bir maşgalamyzyň bezegi däl,
+                    eýsem, geljegimize ynam bilen garamaga mejbur edýän iň
+                    yşykly ýyldyzym.
+                </p>
+
+                <p>
+                    Ine, indi bu täze ýylda biziň arzuwymyzyň iň uly miwesi —
+                    <span class="highlight">geljekki çagamyz</span> dünýä iner.
+                    Ol kiçijik ýüregi bilen öýümize täze ses, täze yşyk we
+                    biziň söýgümiziň iň janly şaýady bolup geler.
+                    Seniň enelik mähriniň, gözleriňdäki şol ýylylygyň onuň
+                    ilkinji dünýä duýgusyna öwrüljekdigini göz öňüne getirmek
+                    meniň üçin uly bagt.
+                </p>
+
+                <p>
+                    Goý, 2027-nji ýyl seniň üçin ýeňil we asuda geçsin:
+                    her bir günüň saglykdan, her bir gijäň arkaýyn ukyndan
+                    doly bolsun. Goý, biziň bäbejigimiz sag-salamat,
+                    eýjejik we bagtyýar bolup dünýä insin, ösüp-ulalanda
+                    bolsa diňe buýsanç we guwanç getirsin.
+                </p>
+
+                <p>
+                    Ömrümiziň dowamynda ýolumyzda näme gelse-de —
+                    şatlykmy ýa-da synagmy — elimi hiç haçan goýberme.
+                    Men hemişe seniň we çagamyzyň ýanynda,
+                    goragyňyzda bolaryn.
+                </p>
+
+            </div>
+
+
+            <div class="decoration">
+                ✦ ❄ ✦ ❄ ✦
+            </div>
+
+
+            <div class="ending">
+
+                Täze ýylyňyz mübärek bolsun,<br>
+                maşgalamyzyň jany! ❤️
+
+                <span class="heart">
+                    ❤️
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FIREWORKS JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        const canvas = document.getElementById("fireworks");
+        const ctx = canvas.getContext("2d");
+
+        let width;
+        let height;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+
+        window.addEventListener("resize", resizeCanvas);
+
+
+        /* Salyut bölejikleri */
+
+        const particles = [];
+
+        /* Raketa */
+        const rockets = [];
+
+
+        /* Reňkler */
+
+        const colors = [
+            "#ff4d6d",
+            "#ffcc00",
+            "#00e5ff",
+            "#7cff00",
+            "#ff66ff",
+            "#ffffff",
+            "#ff8c42"
+        ];
+
+
+        /* Raketa döretmek */
+
+        function createRocket() {
+
+            const rocket = {
+
+                x: Math.random() * width,
+
+                y: height + 10,
+
+                targetY:
+                    Math.random() * height * 0.45 +
+                    height * 0.08,
+
+                speed:
+                    Math.random() * 4 + 7,
+
+                color:
+                    colors[
+                        Math.floor(
+                            Math.random() * colors.length
+                        )
+                    ]
+
+            };
+
+            rockets.push(rocket);
+        }
+
+
+        /* Salyut partiklini döretmek */
+
+        function explode(x, y, color) {
+
+            const count = 100;
+
+            for (let i = 0; i < count; i++) {
+
+                const angle =
+                    Math.random() *
+                    Math.PI *
+                    2;
+
+                const speed =
+                    Math.random() * 6 + 2;
+
+                particles.push({
+
+                    x: x,
+
+                    y: y,
+
+                    vx:
+                        Math.cos(angle) *
+                        speed,
+
+                    vy:
+                        Math.sin(angle) *
+                        speed,
+
+                    life: 100,
+
+                    maxLife: 100,
+
+                    color: color,
+
+                    size:
+                        Math.random() * 2.5 + 1
+
+                });
+
+            }
+        }
+
+
+        /* Salyutlaryň wagtal-wagtal çykmagy */
+
+        setInterval(() => {
+
+            createRocket();
+
+        }, 900);
+
+
+        /* Ilkinji birnäçe salyut */
+
+        setTimeout(createRocket, 500);
+        setTimeout(createRocket, 1200);
+        setTimeout(createRocket, 1900);
+
+
+        /* Animasiýa */
+
+        function animate() {
+
+            requestAnimationFrame(animate);
+
+
+            /*
+                Garaňky gatlak çekýäris.
+                Bu hereket edýän salyut yzlaryny döredýär.
+            */
+
+            ctx.fillStyle =
+                "rgba(3, 5, 13, 0.20)";
+
+            ctx.fillRect(
+                0,
+                0,
+                width,
+                height
+            );
+
+
+            /* Raketalar */
+
+            for (
+                let i = rockets.length - 1;
+                i >= 0;
+                i--
+            ) {
+
+                const rocket = rockets[i];
+
+
+                /* Raketa hereketi */
+
+                rocket.y -= rocket.speed;
+
+
+                /* Raketa yzy */
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    rocket.x,
+                    rocket.y,
+                    2,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle =
+                    rocket.color;
+
+                ctx.shadowBlur = 15;
+                ctx.shadowColor =
+                    rocket.color;
+
+                ctx.fill();
+
+                ctx.shadowBlur = 0;
+
+
+                /*
+                    Raketa maksada ýetende
+                    partiklarga bölünýär.
+                */
+
+                if (
+                    rocket.y <=
+                    rocket.targetY
+                ) {
+
+                    explode(
+                        rocket.x,
+                        rocket.y,
+                        rocket.color
+                    );
+
+                    rockets.splice(i, 1);
+                }
+
+            }
+
+
+            /* Partikler */
+
+            for (
+                let i = particles.length - 1;
+                i >= 0;
+                i--
+            ) {
+
+                const p = particles[i];
+
+
+                /* Fizika */
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                p.vy += 0.045;
+
+                p.vx *= 0.985;
+                p.vy *= 0.985;
+
+                p.life--;
+
+
+                /* Ýitmek */
+
+                const opacity =
+                    p.life / p.maxLife;
+
+
+                /* Çyzmak */
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    p.x,
+                    p.y,
+                    p.size,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.globalAlpha =
+                    opacity;
+
+                ctx.fillStyle =
+                    p.color;
+
+                ctx.shadowBlur = 12;
+
+                ctx.shadowColor =
+                    p.color;
+
+                ctx.fill();
+
+                ctx.globalAlpha = 1;
+
+                ctx.shadowBlur = 0;
+
+
+                /* Ölen partikli aýyrmak */
+
+                if (p.life <= 0) {
+
+                    particles.splice(i, 1);
+
+                }
+
+            }
+
+        }
+
+
+        animate();
+
+
+        /*
+            Ulanyjy sahypanyň boş ýerine
+            basanda hem salyut çykar.
+        */
+
+        document.addEventListener(
+            "click",
+            function(event) {
+
+                /*
+                    Kartanyň içine basylanda
+                    hemme ýerde salyut çykmaz ýaly
+                    diňe canvas / boş ýer üçin.
+                */
+
+                if (
+                    event.target.closest(".card")
+                ) {
+                    return;
+                }
+
+
+                explode(
+                    event.clientX,
+                    event.clientY,
+                    colors[
+                        Math.floor(
+                            Math.random() *
+                            colors.length
+                        )
+                    ]
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
+```
